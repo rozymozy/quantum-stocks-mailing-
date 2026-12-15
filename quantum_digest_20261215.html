@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quantum Computing Weekly Digest — December 15, 2026</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #f5f6f8; margin: 0; padding: 24px; color: #1a1a1a; }
+  .container { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .date { color: #666; font-size: 14px; margin-bottom: 24px; }
+  h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; color: #444; border-bottom: 2px solid #e0e0e0; padding-bottom: 6px; margin-top: 32px; }
+  .ticker-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .ticker-card { background: white; border-radius: 10px; padding: 14px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); min-width: 140px; flex: 1; }
+  .ticker-symbol { font-weight: 700; font-size: 15px; color: #333; }
+  .price { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .change { font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .change.up { color: #12813f; }
+  .change.down { color: #c4341f; }
+  .target, .rating { font-size: 12px; color: #777; margin-top: 4px; }
+  .no-data { color: #999; font-size: 13px; }
+  .sparkline { display: block; width: 100%; height: 26px; margin-top: 6px; }
+  .chart-links { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .chart-links a { font-size: 11px; font-weight: 600; color: #4f6bd9; text-decoration: none; border: 1px solid #dbe1fa; padding: 3px 8px; border-radius: 6px; }
+  .chart-links a:hover { background: #edf0fd; }
+  .news-item { background: white; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; color: #4f6bd9; background: #edf0fd; padding: 2px 8px; border-radius: 12px; margin-bottom: 4px; }
+  .item-title { display: block; font-size: 14.5px; font-weight: 600; color: #1a1a1a; text-decoration: none; line-height: 1.4; }
+  .item-title:hover { text-decoration: underline; color: #2952d9; }
+  .item-summary { font-size: 13px; color: #666; margin-top: 4px; line-height: 1.4; }
+  .empty { color: #999; font-size: 13px; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🔬 Quantum Computing Weekly Digest</h1>
+  <div class="date">December 15, 2026 · covering the last 7 days</div>
+
+  <h2>Stock Snapshot</h2>
+  <div class="ticker-row">
+    <div class="ticker-card">
+      <div class="ticker-symbol">QUBT</div>
+      <div class="price">$5.28</div>
+      <div class="change down">▼ 3.74% (7d)</div>
+      <img class="sparkline" src="data:image/png;base64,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" alt="QUBT 1-month trend">
+      
+      
+      
+      <div class="chart-links">
+        <a href="https://finance.yahoo.com/quote/QUBT" target="_blank" rel="noopener">Yahoo</a>
+        <a href="https://www.tradingview.com/symbols/QUBT/" target="_blank" rel="noopener">TradingView</a>
+        <a href="https://www.investing.com/search/?q=QUBT" target="_blank" rel="noopener">Investing.com</a>
+      </div>
+    </div>
+    <div class="ticker-card">
+      <div class="ticker-symbol">IONQ</div>
+      <div class="price">$28.40</div>
+      <div class="change down">▼ 9.00% (7d)</div>
+      <img class="sparkline" src="data:image/png;base64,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" alt="IONQ 1-month trend">
+      
+      
+      
+      <div class="chart-links">
+        <a href="https://finance.yahoo.com/quote/IONQ" target="_blank" rel="noopener">Yahoo</a>
+        <a href="https://www.tradingview.com/symbols/IONQ/" target="_blank" rel="noopener">TradingView</a>
+        <a href="https://www.investing.com/search/?q=IONQ" target="_blank" rel="noopener">Investing.com</a>
+      </div>
+    </div>
+    <div class="ticker-card">
+      <div class="ticker-symbol">RGTI</div>
+      <div class="price">$9.98</div>
+      <div class="change down">▼ 8.27% (7d)</div>
+      <img class="sparkline" src="data:image/png;base64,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" alt="RGTI 1-month trend">
+      
+      
+      
+      <div class="chart-links">
+        <a href="https://finance.yahoo.com/quote/RGTI" target="_blank" rel="noopener">Yahoo</a>
+        <a href="https://www.tradingview.com/symbols/RGTI/" target="_blank" rel="noopener">TradingView</a>
+        <a href="https://www.investing.com/search/?q=RGTI" target="_blank" rel="noopener">Investing.com</a>
+      </div>
+    </div>
+    <div class="ticker-card">
+      <div class="ticker-symbol">QBTS</div>
+      <div class="price">$8.62</div>
+      <div class="change down">▼ 12.58% (7d)</div>
+      <img class="sparkline" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAABUCAYAAAAWPiv/AAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAASdAAAEnQB3mYfeAAAD7pJREFUeJztnXm8VGUZx7/AJUWwQgn8KOkrWIGWQvkmenDLXApTA9NwwyxLzQgrtTKXXEpbbNE01MqtMjMNF9QCF/R16SghouYCHMsgMRdAVOB66Y/nPc2Z8d7rnbln5sw583w/Hz53zjtnznlmuPc3z/u+z9Jn3bp1KIqiFJG+WRugKIpSL9qyNkBRssRZcxCwO/CjIIwWZm2Pki59dIqqtCrOmj2AWf7wn8B2QRi9kp1FStroFFVpSZw1GwDTE0ObAxc5a/pkZJJSB1TglFbldGBkxdhk4NAMbFHqhE5RlZbDWTMWCIF+fugp4P3+8UpgTBBGi7KwTUkX9eCUlsJZ0wZcRknc7gP2AmJB2xC42p+n5BwVOKXVmAZ82D9eDZwArAK+BLT78R2B7zTcMiV1VOCUlsFZMwI4MzF0PiXPbR5wXuK5U501OzXINKVO6Bqc0hL43dG/AB/3Q08AH6PktYF84d8AxMIWIetxyxtkppIy6sEprcIRlMStA5matlec0wEcB8SCZoALG2GcUh9U4JTC46wZBvwkMfQr4OEuTv838PXE8WHOmkPqZZtSX1TglFbgp8Bg//g54Oy3OX8GcE3i+GJnjUnfLKXe6BqcUmicNROAmxNDkymlZ3XHQOAuZJoK4IDdgjCqnNbmBr8O+T5gbRBGi7O2pxGowCmFxVmzIfAY8F4/dD0SDtJTPgzMpBQzd1oQRmelZ2H9cdb0QzZNDgD2R7I31gEnIwUGCi0AKnBKYXHW/Bz4ij98CflDf7HKy3wN+JZ//CYwPgijB1KwbTCwKbAoCKPXe3u9imtvAOyJCNqngCFdnHo+cGIQRh1p3r+ZUIFTComzZhySpRAnzx8P/KGGS/VF1uTG+eNFwNggjFbUaNf2wFeBg4H+yM7tM8CjwAL/81FgYRBGb1Zx3SHAvointhcwoItTOyhfe/8tcFQQRmuqeiM5QQVOKRzOmncAc4Ft/NDdwIG9uORwYA6SxgVwRRBGR1ZhTxvwaUTYgh6+7A3gcUqiF/9cEk8rnTUjES9tf2A8XW8aLkNiAGcC9wMXIGIYcztwYBBGr/b0PeUFFTilcDhrTqWUsfAasDNS7603TKS8vNJngzDq1iN01mwEHA18mdI6YJLngaGUvMye8DIidoOBD3Zz3tOIcN2MiH3yD70v8ANgSmIsBCYEYfRCFbY0PSpwSqFw1owCHgHe4YfOAH6R0uV/ARzkHy8Htg3C6C3C6azZGpiKBBdXThXXArcAv0Ri8QYglUy2RjzOUcBoRPiqYZ2/3m2IqPWkOvGJwEmJ46eAvYMwiqq8d9OiAqcUBmdNX2Q6Ot4PzUcW29NaRB+EhI5s4Y/vAXYPwuhNf+99kGT+PTt57UvAVcCliOf2dgxGhG40JeEbRWmaDLDG2zATuBWoxfuaAvyQkhe5FNgnCKP5NVyr6VCBUwqDs+YY4GJ/2I4IzYKUb7M94iHFoSNnI4L1FUo15ZI8gYjatUj1kt6yKSJ6fZD1tFUpXHNfZPode73Lgf2CMJqTwrUzRQVOKQTOms0QMYk9nAuB79bpdpVTu0o6kEX9SxAPKw8EiIcZf36rgclBGN2QnUm9RwVOyT0+Qv8GZDcRYDGysZCGx9QZ/YAbgY9WjK9EUrymA8/W6d71ZBvE04zX/zqAY4MwuiQ7k3qHCpySe5w1k4DrEkMTqb/ntDmyWbAJIqiXITFlaUwZs2Rz5LPcMjF2OnBWHrMeVOCUXOOsmYhUB3m3H/o9soPZCN6JeDsLKQ/DyDtDEE90u8TYRcDUaoKPmwEVOCWXOGsGIiWQjk4Mv4BkHNSUZaCUMRC4HNgtMXYdcFgQRvWa+qeOlktScoezZgzwEOXithQ4HBW3tFgFHIIUKIg5ELjVWbNxNiZVj3pwSm7wsWZfBc6lFNIAshY2DXil8VYVnj5IKMwXE2PPIZkcLhuTeo4KnJILfFXey5Fg2pjXke5XV2ZhU4sxFTg1cfwm8tn/oJmrkajAKU2Ps2Yf4ArK05cWILXdnsrEqNZkLyS+cHBi7HbgiCCMlmVjUveowClNi7NmPWQ6Oq3iqelIEO/aRtuksCkSEmMTY0uRoOC7szGpa1TglKbEWTMaCflIhiq8gKREzc7EKCWmDfgmsh4a04F86ZzTTKEkKnBKU+GzEo5GGsUkK3HMRopW/jcDs5TO+RiS+7tRYmw2Ekryn2xMKkcFTmkafP20S5FMhJg1wFlIeSGl+dgEybndMTH2PCJyPWnuU1dU4JSmwFmzC/A7YLPE8FNIeMJjmRil9JR+wDeQfrJx2aV1wDnAd7PsRKYCp2SOs+YLyFSnLTF8JXAKUrpbyQe7IJ72exJjc4BDgjD6dxYG1SRwzppPA+1BGN2UvklKq+Bb2p2LfPvHvIx0srq50xcpzc5QROR2Toz9Fzg8CKPbGm1M1QLnrNkSmIckGv8MODlPuWlKc+CsGYRU39gvMfw4cCgSKa/kl77ACUjNvGQ66LXITvhqZG01/tnV48qxJ4MwqqrtYy0Cdz3SISjm70jahgZcKj3CWTMcuAkYkxieBXyB/JcbUkoESMzisJSud3AQRtdW84Jaku2PRor9xYwF5jprjqjhWkqL4fuC/o1ycZuOeG4qbsXCIdVI7kjpelX3bq11Da4fEuh3GuVJz1cDxwVhtLLqiyqFx1lzILJ5EMe3tSNd4y/PyialIfRBGgGNRPRiPf8z/tffj/WvGE/+awO+Vm2fiN4I3FBgW6SV2sjE088gruTcqi+sFBIfvPstJGwgZjnweaQLlqJ0xwDky3BZtVkSva0H9ziwB5JSE7MV8ICzZpr/xVZaGJ9PegXl4hYBn0DFTakzaRS8XIWUUjmG0hpKf6Ta6o3OmiEp3EPJIf7/fhZSiDLmfqQqxdOZGKW0FGlW9P0Tkpv2SGJsX+ARZ81uKd5HyQE+Wf5BSk2YAf4ATEJi3RSl7qRdsnwRMvW4KDG2KXCHs+ZMZ01b5y9TioSzZk/EUxvhh9Yh+aTHoyWOlAZSj54Ma5E2Y5OBl/xYH6Qa6J3OmvfW4Z5Kk+CsORa4FXiXH3odOAr4eWZGKS1LPZvOzEJy0+5NjI1HpqwH1PG+SgY4awY5a6Yj3ns/P7wUyVTQtCslE+rdVet5ZM3l+0hBPJByxzc4a/7iK0goOcdZszvwKOWNSR5FNhPmZWGTokDv4+DakClIT9gBiVjfrGL8HqRrz1/z2Dm7lfG9Sc9F1taS3AwcR89/NxSlOzKLg6uGB5G0jWsoeXMgVQduBx501uynsXP5wHvf8ykXt+VISfHPoeKmNAGNbvz8CvIHMA5J60ruqFlgBjDPWXOQ9xKVJsNZM9BZ8zMkSHdE4qnZSHL1NZkYpiidkFVn+8VIORWLdOhJllvaFomXesxZc4Szpn8G9imd4KwZj6ypTU0Mr0C6Xn0WWXNVlKahkWtw3TEMOBaZ2mxQ8dxiZJ3nCq07lw3OmgFIqtU0SiWpAe5EOistzcAspXXIxRpcdzwPnIGUXjofSFYj2RLZnFjorJnqrKkUQKWOOGt2RLy2EyiJ26v++CBU3JQmplk8uEo2RCpNHEd5F22AZUhLuYuCMFpeh3sr/N9rOxMpH578IpyDTFEzqbGvtCS59+AqWYmI2Fik5tyyxHNDge8B/3TWnOusSataqOJx1uwAzEV6JcS/I68CJyJxjSpuSi5oVg+ukvWAQ5D1nso4utXAr4EfBmG0uAG2FBa/oXMGUsw0+eV3L+K1/SsDsxSlcB5cJauB3wDbI3FXyVI76yEbFE87a6521nwoA/tyj7NmBBJ0/W1KvxergJORHhwqbkruyIvAxbQjISQBMIXyNKB+SF3/+c6am5w1OzXevHzirDkM+Sx3SAzfD+yKeMeKkkvyMkXtjp2R8IXO8lrnICEmt2ka2Ftx1rwTSY4/NDHcDpyHtITUz0xpBgo/Re2Oe5CF7z2BWyj/o9wFmIl0/TpYsyNKOGvGIV5bUtyeRYqU/hQVN6UAFEHgYuYBRwI7IelC7YnnxvixBc6aDzTKIGfN3s6ax501tzlrRjXqvt3hrOnnrDkF2TjYMvHUtciU9OFMDFOUOlAkgYt5Bsl3/QhwCeVT6FHA3c6aretthLNmf6S58Whgb8SLPCbLYgK+2OhspHpL7M2uROINv4z2JVUKRhEFLmYJcArivf2YktANA+6q526rs2YScB3SfCdmAHAxMMNZM7Re9+7GpolIv4xdE8MPA7sDf2y0PYrSCIoscDEvIRsNn6HkobwHKZ8+Ju2bOWsORnZ64/4TzwL/SJzyKWSn9xNp37sLewb6Srt/opQV0oGss03w9ilKIWkFgYt5ENmMiPNcN0aa4XwkrRs4aw4Ffkdp+rcYKdn9cSSfNmYYMNNZc4FPiaoLXsAforzS7hIkru0coKodKUXJG60kcCBTsolIYUYQj2a2s+ajvb2ws2YKcBWlz/QZxFtbggQqfwdJTk+mnR0PPJS2J+k3EqYhop7c3LgFmaLel+b9FKVZKUIcXC1si0zZ3u2PVwD7BGF0fy0Xc9Z8HriUUrWNJxEv6YVOTt8YaYqdnKKuQdYLzw/CqKOT1/TEhv5IxeSJ/t7JHN3XEIG9qpZrK0rG1BwH16oCB7ANcD2wkT9+FfhkEEb3VHMRZ80xyOZBzBOIwLz4Ni89HJkmJqeodwBTgjB6rof3Xh+J/5uETIUrK68ALECmqNpJXskrKnA1MhoRuSH++DVgQhBGd/Xkxc6a44ELEkMLEA+qp53bRwK/RHZ6Y14GvhiE0XVd3HMQ4v1NQjYJBnVx7ReRsvDnoc2WlXyjAtcL3g/8GdlZBXk/+wVhNKu7FzlrTkCKc8bMR0TnlSrv3wacxFur5V4OTA3CaKWzZjCSYTAJialbv4trLUWaLs8AHqC8uY+i5BUVuF4yEhG5TfzxG8ABQRjd3tnJzpqTEM8oZi4ShrKiFzaMQ6a6wxNji5Cp5R6Uwk4qiZB0tBneDkUpGi2di5oGC5E1rCX+eH3gRmfNhMoTfZpTUtweQqalvRE3EI9rV2TzI2YE4rFVituTyEbFbkjjntNRcVOUt6AeXDlbIJ5c7EWtBT4ThNEMn2J1GlIQMuYBpJtU2ilOE4EfIaXbY+YjYR4zEEFWlFZBp6gpMhwRuS38cTsiYmORUI6Y+/x4vd7/cKR4wItITmuPdlYVpYDULHBdreu0Ms8h09U/I9U22pC80iRzkDJDb9TZjrPreH1FKTy9Fbi+FHMd7z/AAUgIyciK5+5EPKs1FPO9K0qzUfPfWW8ErgMJayhqn9IVwGQkt3QrP/ZXJL2qL8V934rSjNQU8lTTGhz8P4q+FTyYjZH6ci8jYRxrsjVHUVqSjiCMql4SqlngFEVRmp1W8MAURWlR/geFqqdYbVkN6wAAAABJRU5ErkJggg==" alt="QBTS 1-month trend">
+      
+      
+      
+      <div class="chart-links">
+        <a href="https://finance.yahoo.com/quote/QBTS" target="_blank" rel="noopener">Yahoo</a>
+        <a href="https://www.tradingview.com/symbols/QBTS/" target="_blank" rel="noopener">TradingView</a>
+        <a href="https://www.investing.com/search/?q=QBTS" target="_blank" rel="noopener">Investing.com</a>
+      </div>
+    </div></div>
+
+  <h2>Investment &amp; Analyst News</h2>
+  
+    <div class="news-item">
+      <span class="badge">QUBT</span>
+      <a class="item-title" href="https://finance.yahoo.com/technology/ai/articles/quantum-computing-inc-qubt-brings-014943978.html" target="_blank" rel="noopener">Quantum Computing Inc. (QUBT) Brings Room-Temperature Technology to the Quantum Race</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">QUBT</span>
+      <a class="item-title" href="https://finance.yahoo.com/technology/ai/articles/rigetti-signs-uk-contract-advance-161200046.html" target="_blank" rel="noopener">Rigetti Signs UK Contract to Advance Quantum Computing Roadmap</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">QUBT</span>
+      <a class="item-title" href="https://finance.yahoo.com/markets/stocks/articles/paymentus-holdings-heads-3-top-221246375.html" target="_blank" rel="noopener">Paymentus Holdings Heads 3 Top Growth Stocks To Watch</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">QUBT</span>
+      <a class="item-title" href="https://finance.yahoo.com/technology/ai/articles/rigetti-invests-15-million-riverlane-145100194.html" target="_blank" rel="noopener">Rigetti Invests $15 Million in Riverlane to Advance Quantum Computing</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">QUBT</span>
+      <a class="item-title" href="https://finance.yahoo.com/markets/stocks/articles/quantum-computing-inc-qubt-down-153013047.html" target="_blank" rel="noopener">Quantum Computing Inc. (QUBT) Down 12.9% Since Last Earnings Report: Can It Rebound?</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">IONQ</span>
+      <a class="item-title" href="https://finance.yahoo.com/technology/ai/articles/ionq-ionq-expands-beyond-quantum-015133194.html" target="_blank" rel="noopener">IonQ (IONQ) Expands Beyond Quantum Computing With a Growing Security Business</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">IONQ</span>
+      <a class="item-title" href="https://finance.yahoo.com/technology/ai/articles/ionq-ionq-ranked-no-67-190852484.html" target="_blank" rel="noopener">IonQ (IONQ) Ranked No. 67 On The 2026 Technology Fast 500</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">IONQ</span>
+      <a class="item-title" href="https://investorshub.advfn.com/market-news/article/41822/ionq-ranks-67th-on-2026-deloitte-technology-fast-500-following-1068-revenue-growth-over-three-years" target="_blank" rel="noopener">IonQ Ranks 67th on 2026 Deloitte Technology Fast 500 Following 1,068% Revenue Growth Over Three Years</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">IONQ</span>
+      <a class="item-title" href="https://www.fool.com/investing/2026/12/13/forget-rigetti-computing-these-2-quantum-stocks-offer-far-better-risk-reward-profiles-right-now/" target="_blank" rel="noopener">Forget Rigetti Computing: These 2 Quantum Stocks Offer Far Better Risk-Reward Profiles Right Now</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">RGTI</span>
+      <a class="item-title" href="https://finance.yahoo.com/technology/ai/articles/rigetti-rgti-makes-major-leap-015036284.html" target="_blank" rel="noopener">Rigetti (RGTI) Makes a Major Leap in Quantum Computing Accuracy</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">RGTI</span>
+      <a class="item-title" href="https://www.fool.com/coverage/better-buy/2026/12/14/rigetti-computing-vs-soundhound-ai-here-s-the-stock-i-d-buy-today/" target="_blank" rel="noopener">Rigetti Computing vs. SoundHound AI: Here&#x27;s the Stock I&#x27;d Buy Today</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">RGTI</span>
+      <a class="item-title" href="https://www.tikr.com/blog/us-quantum-export-curbs-rigetti-has-a-big-problem-its-8-4-million-order-from-india?ref=yahoofinance&amp;tlnk=yf-261212-46x4jjg4" target="_blank" rel="noopener">US Quantum Export Curbs. Rigetti Has a Big Problem: Its $8.4 Million Order From India</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">QBTS</span>
+      <a class="item-title" href="https://finance.yahoo.com/technology/ai/articles/d-wave-qbts-taking-quantum-014829621.html" target="_blank" rel="noopener">D-Wave (QBTS) Is Taking Quantum Computing From Theory to Real-World Applications</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">QBTS</span>
+      <a class="item-title" href="https://www.tikr.com/blog/ionq-is-down-35-in-2026-but-expects-nearly-4x-the-revenue-dead-money-or-due-for-a-bounce?ref=yahoofinance&amp;tlnk=yf-261212-8wc8cgwx" target="_blank" rel="noopener">IonQ Is Down 35% in 2026 but Expects Nearly 4x the Revenue: Dead Money, or Due for a Bounce?</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">QBTS</span>
+      <a class="item-title" href="https://finance.yahoo.com/technology/ai/articles/d-wave-quantum-qbts-enters-001928490.html" target="_blank" rel="noopener">D Wave Quantum (QBTS) Enters Quantum Genomics With A New Biotech Integration</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">QBTS</span>
+      <a class="item-title" href="https://www.tikr.com/blog/ibms-ceo-calls-30-billion-of-quantum-revenue-likely-a-conservative-number-ionq-and-rigetti-should-take-note?ref=yahoofinance&amp;tlnk=yf-261211-7v4g29wr" target="_blank" rel="noopener">IBM’s CEO Calls $30 Billion of Quantum Revenue “Likely a Conservative Number.” IonQ and Rigetti Should Take Note</a>
+      
+    </div>
+    <div class="news-item">
+      <span class="badge">quantum computing analyst rating</span>
+      <a class="item-title" href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPejJUQllXQmtaZUhQY05KbkdEdXBWTmdKQko4a0hFZVZfM1dyNGlSQmc2ZkpPWnI3RUdRVElhTXVMUHNoLVdKTnRrMnkweTd1WmM0RFIwSThpN2lFV1d1MEpCS3hfSHZrbGZIQ0U4ak5BenlOQmNxLUxqZWdaQ1Y0UzhfX3M5bVE5M24yTTlUUFA1dnlkY3BSd3dNVHZMZV9DOGRySVB6My1kRGV4QUFkQkNXZHVpQmcxMlhLNzRkcHRuUy1K?oc=5" target="_blank" rel="noopener">Rosenblatt Securities Maintains Quantum Computing(QUBT.US) With Buy Rating, Maintains Target Price $22 - Moomoo</a>
+      <div class="item-summary">Rosenblatt Securities Maintains Quantum Computing(QUBT.US) With Buy Rating, Maintains Target Price $22 Moomoo</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">quantum computing analyst rating</span>
+      <a class="item-title" href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxOckJDV29lR05jcjNTMUg5UEJGSmgyS3NoOEhsWEM2TkNTTVVscmVlcTVIWUFCUTNVZ3pPWDRBNThxSHVoaFNKbEduQ3lhNF9KWEw4OUNMOHFsNlRsaS1rMDJQcjlVRnNwRWh6YzlzMVdRaDd2eFFQaXpYaEVrOE9lSHR6ZDJoMDNFRFlXdUI0c0JldVgxbjlBX201V21fTkNBZjJLZHJBOWhaZ1ZyVXlyY2dRWXZQQ0w5SGdWdUV0VlNjdlQ3V2Vhd0NlTjdHMU5lSlE1RjZucVRTVnJDQTgxUl9hTEYtcjZGcTBjdjF3R2xlWWtORUtNdTN5Q0RZU28?oc=5" target="_blank" rel="noopener">Analysts Offer Insights on Technology Companies: Allot (ALLT) and Quantum Computing (QUBT) - The Globe and Mail</a>
+      <div class="item-summary">Analysts Offer Insights on Technology Companies: Allot (ALLT) and Quantum Computing (QUBT) The Globe and Mail</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">quantum computing analyst rating</span>
+      <a class="item-title" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPSlBBeVF1Ykc2NzFkVUJqZmxjLWg4LUk2UG5GZGYydjNYQi0wVVNfbzliOE9yaGQyQ3lMdmtNNjduZG1heHJmNWt5Z0VsQTZ1UXV6ZzczN29kbDZzTDJELTRQaGZkV2FhcHU2bC1WVXpXVVhuenl5TFZOTXR5YWtWYm1ZYUtoWU9LN1VWY3JnMEFyNUxaZHczNGs3UWZYSkR2VXRBNFFWNWkwNzdQbU1Md1ZqZkp6RjFSOWtNUVVSdjlIZWhneVZN?oc=5" target="_blank" rel="noopener">IBM stock rating reaffirmed by Melius on quantum computing potential - Investing.com</a>
+      <div class="item-summary">IBM stock rating reaffirmed by Melius on quantum computing potential Investing.com</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">quantum computing analyst rating</span>
+      <a class="item-title" href="https://news.google.com/rss/articles/CBMi9AFBVV95cUxNdHMwSTI1bGFxcTFKZDB6X3JUbFhacllIM3Z4a3ZlTnR3X3VvSE5mZzh2T3JZOXdiZ3cyRU5xUGhnbURvSGpjNl92b1pXejRTQ0lHd2w0X3FOR284M1h5LVBrZXEtSnN0Mm5IQmM1UmUyQW9tSkZrd0dpMDFKdzBfNUpxM01hZEVQaHVycm9YMi1mUXpwaUJJN1kxUy1MdU1vQVpHeGVNLW5fcElnaDZ5SjAxZVl0Y29xWlFEWG5YUy02TFJRaUs3VTF1VS1rdTVvajF0M2Uxem0tekcyalQ1NWRSZnhMUGQyN3VWZUZYVkhFUWl4?oc=5" target="_blank" rel="noopener">IonQ Falls 4% and Is Down 17% in a Week Despite a New Buy Rating From Canaccord and IBM&#x27;s Push to Make Quantum Mainstream - 24/7 Wall St.</a>
+      <div class="item-summary">IonQ Falls 4% and Is Down 17% in a Week Despite a New Buy Rating From Canaccord and IBM&#x27;s Push to Make Quantum Mainstream 24/7 Wall St.</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">quantum computing analyst rating</span>
+      <a class="item-title" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1xMWt5b3FLbzRKTzVscnRkamt4MElkdFduNTR5ZmFqbTk4VlhHNWdoLTBiOTZuZEFYaGhmS2o2bXFiRFE4aTZxajJGUVhXMEpqMnJyXy1YWE4xVDJ4NFBTenVtVGlob2ZqZTBOc2lWVQ?oc=5" target="_blank" rel="noopener">Quantum Computing Companies Database (2,300+ Companies) | TQI - The Quantum Insider</a>
+      <div class="item-summary">Quantum Computing Companies Database (2,300+ Companies) | TQI The Quantum Insider</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">quantum computing analyst rating</span>
+      <a class="item-title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQNllNX09NaDFMTTdlX0hXa0FVcmpLVXBPQ29ZbjNackFuY0ZINGZpRUZWYVFjYnNqd2M1bUxoQ045RGU5aUxwUE9vWE4tU0VCVHIxeFNQUXAtN1hfUmM0ZE5vMjNwclZ4WVFxRndmeVpnaEpuQV9IS1lTNTA4a0EzNEpSTzFMaTMtWk5sRkVB?oc=5" target="_blank" rel="noopener">IonQ Falls 4% and Is Down 17% in a Week Despite a New Buy Rating From Canaccord and IBM’s Push to Make Quantum Mainstream - Yahoo Finance</a>
+      <div class="item-summary">IonQ Falls 4% and Is Down 17% in a Week Despite a New Buy Rating From Canaccord and IBM’s Push to Make Quantum Mainstream Yahoo Finance</div>
+    </div>
+
+  <h2>Company Announcements</h2>
+  <p class="empty">No new company announcements this week.</p>
+
+  <h2>Scientific Publications</h2>
+  
+    <div class="news-item">
+      <span class="badge">arXiv quant-ph</span>
+      <a class="item-title" href="https://arxiv.org/abs/2612.17359" target="_blank" rel="noopener">Walking the Hypercube: Unbiased Quantum Partition Functions Without the Matrix</a>
+      <div class="item-summary">arXiv:2612.17359v1 Announce Type: new Abstract: Computing the partition function $Z = \mathrm{tr}(e^{-\beta H})$ of a quantum spin Hamiltonian $H$ on $n$ sites is a fundamental problem in statistical physics and quantum </div>
+    </div>
+    <div class="news-item">
+      <span class="badge">arXiv quant-ph</span>
+      <a class="item-title" href="https://arxiv.org/abs/2612.17362" target="_blank" rel="noopener">BuresTomFlow: Bures-Geometric Flow Matching for Posterior Quantum Tomography</a>
+      <div class="item-summary">arXiv:2612.17362v1 Announce Type: new Abstract: Finite-shot quantum tomography often leaves a posterior over many density matrices compatible with the same measurement record, but fast reconstruction methods collapse thi</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">arXiv quant-ph</span>
+      <a class="item-title" href="https://arxiv.org/abs/2612.17406" target="_blank" rel="noopener">Pairing Quantum Algorithms with Hardware Platforms for Nonlinear Rotating Machinery</a>
+      <div class="item-summary">arXiv:2612.17406v1 Announce Type: new Abstract: In classical physics and engineering, structural dynamics in particular, nonlinear differential equations tend to govern a wide range of problems that typically require hig</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">arXiv quant-ph</span>
+      <a class="item-title" href="https://arxiv.org/abs/2612.17450" target="_blank" rel="noopener">Quantum Locally Repairable Codes from Bicycle Codes</a>
+      <div class="item-summary">arXiv:2612.17450v1 Announce Type: new Abstract: In this paper, we study quantum locally repairable codes (qLRCs), in which any single erased qudit can be recovered from only a few others. qLRCs are a candidate primitive </div>
+    </div>
+    <div class="news-item">
+      <span class="badge">Nature Quantum Info</span>
+      <a class="item-title" href="https://www.nature.com/articles/s41534-026-01442-5" target="_blank" rel="noopener">Fault-tolerant measurement-device-independent quantum key distribution with noisy non-Gaussian error correction</a>
+      <div class="item-summary">npj Quantum Information, Published online: 14 December 2026; doi:10.1038/s41534-026-01442-5Fault-tolerant measurement-device-independent quantum key distribution with noisy non-Gaussian error correction</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">Nature Quantum Info</span>
+      <a class="item-title" href="https://www.nature.com/articles/s41534-026-01419-4" target="_blank" rel="noopener">Efficient direct quantum state tomography using fan-out couplings</a>
+      <div class="item-summary">npj Quantum Information, Published online: 10 December 2026; doi:10.1038/s41534-026-01419-4Efficient direct quantum state tomography using fan-out couplings</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">Nature Quantum Info</span>
+      <a class="item-title" href="https://www.nature.com/articles/s41534-026-01386-w" target="_blank" rel="noopener">Fermionic-Adapted Shadow Tomography for dynamical correlation functions</a>
+      <div class="item-summary">npj Quantum Information, Published online: 09 December 2026; doi:10.1038/s41534-026-01386-wFermionic-Adapted Shadow Tomography for dynamical correlation functions</div>
+    </div>
+    <div class="news-item">
+      <span class="badge">Nature Quantum Info</span>
+      <a class="item-title" href="https://www.nature.com/articles/s41534-026-01437-2" target="_blank" rel="noopener">Generalized $${{\mathbb{Z}}}_{p}$$Zp toric codes as qudit low-density parity-check codes</a>
+      <div class="item-summary">npj Quantum Information, Published online: 09 December 2026; doi:10.1038/s41534-026-01437-2Generalized $${{\mathbb{Z}}}_{p}$$Zp toric codes as qudit low-density parity-check codes</div>
+    </div>
+</div>
+</body>
+</html>
